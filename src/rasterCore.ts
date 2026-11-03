@@ -1,5 +1,5 @@
-import type { RgbaImage, MediaSpec, Raster1bpp } from './types'
-import { ditherToMask, type DitherOptions } from './dither'
+import type { RgbaImage, MediaSpec, Raster1bpp } from './types.js'
+import { ditherToMask, type DitherOptions } from './dither.js'
 
 /**
  * Convert a landscape RGBA label render to a Brother raster.

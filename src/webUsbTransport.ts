@@ -1,4 +1,4 @@
-import type { Transport } from './types'
+import type { Transport } from './types.js'
 
 /** Minimal structural subset of WebUSB's `USBDevice` we depend on (testable with a plain fake). */
 export interface UsbEndpointLike {

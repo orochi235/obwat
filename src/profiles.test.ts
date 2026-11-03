@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { Printers, mediaForStatus } from './profiles'
-import type { PrinterStatus } from './types'
+import { Printers, mediaForStatus } from './profiles.js'
+import type { PrinterStatus } from './types.js'
 
 describe('Printers', () => {
   it('exposes the PT-P710BT definition with geometry and factories', () => {

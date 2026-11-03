@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { printRaster } from './printJob'
-import { createBrotherRasterDriver } from './brotherDriver'
-import type { Raster1bpp, Transport, JobOptions } from './types'
+import { printRaster } from './printJob.js'
+import { createBrotherRasterDriver } from './brotherDriver.js'
+import type { Raster1bpp, Transport, JobOptions } from './types.js'
 
 function recordingTransport() {
   const events: string[] = []

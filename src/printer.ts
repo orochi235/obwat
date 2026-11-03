@@ -1,9 +1,9 @@
-import type { JobOptions, MediaSpec, PrinterStatus, Raster1bpp, Transport } from './types'
-import { createBrotherRasterDriver, encodeStatusRequest } from './brotherDriver'
-import { mediaForStatus } from './profiles'
-import { printRaster } from './printJob'
-import { createWebUsbTransport, type UsbDeviceLike } from './webUsbTransport'
-import { createWebSerialTransport, type SerialPortLike } from './webSerialTransport'
+import type { JobOptions, MediaSpec, PrinterStatus, Raster1bpp, Transport } from './types.js'
+import { createBrotherRasterDriver, encodeStatusRequest } from './brotherDriver.js'
+import { mediaForStatus } from './profiles.js'
+import { printRaster } from './printJob.js'
+import { createWebUsbTransport, type UsbDeviceLike } from './webUsbTransport.js'
+import { createWebSerialTransport, type SerialPortLike } from './webSerialTransport.js'
 
 export const USB_VENDOR_BROTHER = 0x04f9
 

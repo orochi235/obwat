@@ -1,5 +1,5 @@
-import type { DeviceProfile, MediaSpec, PrinterStatus } from './types'
-import { createBrotherRasterDriver } from './brotherDriver'
+import type { DeviceProfile, MediaSpec, PrinterStatus } from './types.js'
+import { createBrotherRasterDriver } from './brotherDriver.js'
 
 /** A supported printer model: fixed geometry plus per-tape-width factories. */
 export interface PrinterDefinition {

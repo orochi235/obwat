@@ -1,28 +1,28 @@
-export * from './types'
-export { rgbaToRaster, rasterToRgba } from './rasterCore'
-export { ditherRgba, ditherToMask } from './dither'
-export type { DitherAlgorithm, DitherOptions, PixelRect } from './dither'
-export { createBrotherRasterDriver, encodeStatusRequest } from './brotherDriver'
-export { createWebSerialTransport } from './webSerialTransport'
-export type { SerialPortLike, WebSerialOptions } from './webSerialTransport'
-export { createWebUsbTransport } from './webUsbTransport'
+export * from './types.js'
+export { rgbaToRaster, rasterToRgba } from './rasterCore.js'
+export { ditherRgba, ditherToMask } from './dither.js'
+export type { DitherAlgorithm, DitherOptions, PixelRect } from './dither.js'
+export { createBrotherRasterDriver, encodeStatusRequest } from './brotherDriver.js'
+export { createWebSerialTransport } from './webSerialTransport.js'
+export type { SerialPortLike, WebSerialOptions } from './webSerialTransport.js'
+export { createWebUsbTransport } from './webUsbTransport.js'
 export type {
   UsbDeviceLike,
   UsbConfigurationLike,
   UsbInterfaceLike,
   UsbEndpointLike,
-} from './webUsbTransport'
-export { Printers, mediaForStatus } from './profiles'
-export type { PrinterDefinition } from './profiles'
-export { printRaster } from './printJob'
-export type { PrintRasterArgs } from './printJob'
-export { startUsbKeepalive } from './keepalive'
-export type { UsbKeepalive, UsbKeepaliveOptions } from './keepalive'
-export { createBrotherPrinter, NoGrantedDeviceError, USB_VENDOR_BROTHER } from './printer'
+} from './webUsbTransport.js'
+export { Printers, mediaForStatus } from './profiles.js'
+export type { PrinterDefinition } from './profiles.js'
+export { printRaster } from './printJob.js'
+export type { PrintRasterArgs } from './printJob.js'
+export { startUsbKeepalive } from './keepalive.js'
+export type { UsbKeepalive, UsbKeepaliveOptions } from './keepalive.js'
+export { createBrotherPrinter, NoGrantedDeviceError, USB_VENDOR_BROTHER } from './printer.js'
 export type {
   BrotherPrinter,
   BrotherPrinterOptions,
   UsbLike,
   SerialLike,
   UsbDeviceWithVendor,
-} from './printer'
+} from './printer.js'

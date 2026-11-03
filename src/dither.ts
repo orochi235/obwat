@@ -1,4 +1,4 @@
-import type { RgbaImage } from './types'
+import type { RgbaImage } from './types.js'
 
 export type DitherAlgorithm = 'threshold' | 'floyd-steinberg' | 'atkinson' | 'bayer'
 

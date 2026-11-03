@@ -1,4 +1,4 @@
-import type { Driver, Transport, Raster1bpp, JobOptions, PrinterStatus } from './types'
+import type { Driver, Transport, Raster1bpp, JobOptions, PrinterStatus } from './types.js'
 
 export interface PrintRasterArgs {
   driver: Driver

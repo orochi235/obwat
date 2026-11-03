@@ -4,9 +4,9 @@ import {
   NoGrantedDeviceError,
   type UsbLike,
   type UsbDeviceWithVendor,
-} from './printer'
-import type { UsbConfigurationLike } from './webUsbTransport'
-import type { Raster1bpp } from './types'
+} from './printer.js'
+import type { UsbConfigurationLike } from './webUsbTransport.js'
+import type { Raster1bpp } from './types.js'
 
 const PRINTER_CONFIG: UsbConfigurationLike = {
   configurationValue: 1,

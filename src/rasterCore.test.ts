@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { rgbaToRaster, rasterToRgba } from './rasterCore'
-import type { RgbaImage, MediaSpec } from './types'
+import { rgbaToRaster, rasterToRgba } from './rasterCore.js'
+import type { RgbaImage, MediaSpec } from './types.js'
 
 // helper: build an RGBA image from a width x height map of booleans (true = black)
 function img(width: number, height: number, black: (x: number, y: number) => boolean): RgbaImage {

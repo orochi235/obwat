@@ -1,4 +1,4 @@
-import type { Transport } from './types'
+import type { Transport } from './types.js'
 
 /** Minimal structural subset of the Web Serial `SerialPort` we depend on. */
 export interface SerialPortLike {

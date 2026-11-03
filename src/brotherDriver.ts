@@ -1,5 +1,5 @@
-import type { Driver, MediaType, Raster1bpp, JobOptions, PrinterStatus, TapeColor, TextColor } from './types'
-import { packbits } from './packbits'
+import type { Driver, MediaType, Raster1bpp, JobOptions, PrinterStatus, TapeColor, TextColor } from './types.js'
+import { packbits } from './packbits.js'
 
 // Code tables from the Brother raster command reference (PT-E550W/P750W/P710BT).
 const MEDIA_TYPES: Record<number, MediaType> = {

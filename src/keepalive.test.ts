@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { startUsbKeepalive } from './keepalive'
-import type { UsbDeviceLike, UsbConfigurationLike } from './webUsbTransport'
+import { startUsbKeepalive } from './keepalive.js'
+import type { UsbDeviceLike, UsbConfigurationLike } from './webUsbTransport.js'
 
 const CONFIG: UsbConfigurationLike = {
   configurationValue: 1,

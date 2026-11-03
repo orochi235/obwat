@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createWebUsbTransport, type UsbDeviceLike, type UsbConfigurationLike } from './webUsbTransport'
+import { createWebUsbTransport, type UsbDeviceLike, type UsbConfigurationLike } from './webUsbTransport.js'
 
 /** Endpoint layout matching the real PT-P710BT (bulk OUT 0x02, bulk IN 0x81). */
 const PRINTER_CONFIG: UsbConfigurationLike = {

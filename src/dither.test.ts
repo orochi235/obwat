@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { ditherRgba, ditherToMask, type PixelRect } from './dither'
-import { rgbaToRaster } from './rasterCore'
-import type { RgbaImage } from './types'
+import { ditherRgba, ditherToMask, type PixelRect } from './dither.js'
+import { rgbaToRaster } from './rasterCore.js'
+import type { RgbaImage } from './types.js'
 
 function gray(width: number, height: number, value: number, alpha = 255): RgbaImage {
   const data = new Uint8ClampedArray(width * height * 4)

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { createBrotherRasterDriver } from './brotherDriver'
-import { packbits } from './packbits'
-import type { Raster1bpp, JobOptions } from './types'
+import { createBrotherRasterDriver } from './brotherDriver.js'
+import { packbits } from './packbits.js'
+import type { Raster1bpp, JobOptions } from './types.js'
 
 const opts: JobOptions = { tapeWidthMm: 12, autoCut: true, marginDots: 0 }
 

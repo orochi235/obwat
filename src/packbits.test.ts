@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { packbits } from './packbits'
+import { packbits } from './packbits.js'
 
 const enc = (a: number[]) => Array.from(packbits(Uint8Array.from(a)))
 

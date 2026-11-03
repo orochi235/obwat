@@ -1,6 +1,6 @@
-import type { PrinterStatus } from './types'
-import { createBrotherRasterDriver, encodeStatusRequest } from './brotherDriver'
-import { createWebUsbTransport, type UsbDeviceLike } from './webUsbTransport'
+import type { PrinterStatus } from './types.js'
+import { createBrotherRasterDriver, encodeStatusRequest } from './brotherDriver.js'
+import { createWebUsbTransport, type UsbDeviceLike } from './webUsbTransport.js'
 
 export interface UsbKeepaliveOptions {
   /** Resolve the currently-granted printer, or null when absent/asleep. */

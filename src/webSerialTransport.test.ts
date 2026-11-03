@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createWebSerialTransport, type SerialPortLike } from './webSerialTransport'
+import { createWebSerialTransport, type SerialPortLike } from './webSerialTransport.js'
 
 function fakePort() {
   const written: Uint8Array[] = []

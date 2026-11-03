@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import type { RgbaImage } from './types'
+import type { RgbaImage } from './types.js'
 
 describe('printing module', () => {
   it('types are importable and test runner works', () => {
