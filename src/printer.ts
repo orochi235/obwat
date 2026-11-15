@@ -57,9 +57,13 @@ export interface BrotherPrinter {
    * the device is absent/asleep or the reply carries no usable tape width.
    */
   queryMedia(): Promise<MediaSpec | null>
-  /** Fires after every print, keepalive tick, and queryStatus. Returns unsubscribe. */
+  /** Fires after every print, keepalive tick, and queryStatus. Returns unsubscribe.
+   *  A listener that throws is reported to the console and never fails the operation. */
   onStatus(cb: (status: PrinterStatus | null) => void): () => void
-  dispose(): void
+  /** Stops polling and refuses new operations. Operations already queued behind
+   *  the mutex reject without touching the device; one already running finishes.
+   *  Resolves once nothing is touching the device. */
+  dispose(): Promise<void>
 }
 
 interface NavigatorLike {
@@ -88,7 +92,13 @@ export function createBrotherPrinter(options: BrotherPrinterOptions = {}): Broth
   let reachable = false
   const notify = (status: PrinterStatus | null) => {
     reachable = status !== null
-    for (const cb of listeners) cb(status)
+    for (const cb of listeners) {
+      try {
+        cb(status)
+      } catch (err) {
+        console.error('obwat: onStatus listener threw', err)
+      }
+    }
   }
 
   // Serializes device operations (prints, keepalive ticks, status polls) so a
@@ -102,6 +112,16 @@ export function createBrotherPrinter(options: BrotherPrinterOptions = {}): Broth
     )
     return run
   }
+
+  const assertLive = () => {
+    if (disposed) throw new Error('printer disposed')
+  }
+  /** withLock, re-checked when the operation reaches the front of the queue. */
+  const withLiveLock = <T>(fn: () => Promise<T>): Promise<T> =>
+    withLock(async () => {
+      assertLive()
+      return fn()
+    })
 
   const grantedUsbDevice = async (): Promise<UsbDeviceWithVendor | null> =>
     usb ? ((await usb.getDevices()).find((d) => d.vendorId === USB_VENDOR_BROTHER) ?? null) : null
@@ -147,19 +167,15 @@ export function createBrotherPrinter(options: BrotherPrinterOptions = {}): Broth
   const armKeepalive = () => {
     if (disposed) return
     keepaliveHandle = setTimeout(() => {
-      void withLock(keepaliveTick).then(armKeepalive)
+      void withLiveLock(keepaliveTick).catch(() => {}).finally(armKeepalive)
     }, reachable ? keepaliveMs : absentPollMs)
   }
   if (keepaliveMs > 0) armKeepalive()
 
-  const assertLive = () => {
-    if (disposed) throw new Error('printer disposed')
-  }
-
   return {
     print: async (raster, opts) => {
       assertLive()
-      return withLock(async () => {
+      return withLiveLock(async () => {
         const transport = await acquireTransport()
         if (!transport) throw new NoGrantedDeviceError()
         const status = await printRaster(raster, {
@@ -189,7 +205,7 @@ export function createBrotherPrinter(options: BrotherPrinterOptions = {}): Broth
 
     queryStatus: async () => {
       assertLive()
-      return withLock(async () => {
+      return withLiveLock(async () => {
         let status: PrinterStatus | null = null
         try {
           status = await pollStatus()
@@ -203,7 +219,7 @@ export function createBrotherPrinter(options: BrotherPrinterOptions = {}): Broth
 
     queryMedia: async () => {
       assertLive()
-      return withLock(async () => {
+      return withLiveLock(async () => {
         let status: PrinterStatus | null = null
         try {
           status = await pollStatus()
@@ -226,6 +242,7 @@ export function createBrotherPrinter(options: BrotherPrinterOptions = {}): Broth
       disposed = true
       if (keepaliveHandle !== null) clearTimeout(keepaliveHandle)
       listeners.clear()
+      return chain.then(() => undefined)
     },
   }
 }

@@ -222,4 +222,50 @@ describe('createBrotherPrinter', () => {
     printer.dispose()
     await expect(printer.print(raster, jobOpts)).rejects.toThrow('disposed')
   })
+  it('a throwing listener neither fails a print nor stops the others or the keepalive', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { device } = fakeUsbDevice()
+    const printer = createBrotherPrinter({ usb: fakeUsb([device]), serial: null, keepaliveMs: 1000 })
+    const seen: unknown[] = []
+    printer.onStatus(() => {
+      throw new Error('listener bug')
+    })
+    printer.onStatus((s) => seen.push(s))
+    await vi.advanceTimersByTimeAsync(1100)
+    await expect(printer.print(raster, jobOpts)).resolves.toMatchObject({ hasError: false })
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(seen).toHaveLength(3)
+    expect(error).toHaveBeenCalledTimes(3)
+    await printer.dispose()
+    error.mockRestore()
+  })
+
+  it('dispose() rejects queued operations without device I/O and resolves once the running one ends', async () => {
+    const { device, log } = fakeUsbDevice()
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const transferOut = device.transferOut.bind(device)
+    device.transferOut = async (ep, data) => {
+      await gate
+      return transferOut(ep, data)
+    }
+    const printer = createBrotherPrinter({ usb: fakeUsb([device]), serial: null, keepaliveMs: 0 })
+    const running = printer.print(raster, jobOpts)
+    const queued = printer.print(raster, jobOpts)
+    queued.catch(() => {})
+    await vi.waitFor(() => expect(log).toContain('claim'))
+    let disposed = false
+    const disposal = printer.dispose().then(() => {
+      disposed = true
+    })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(disposed).toBe(false)
+    release()
+    await expect(running).resolves.toMatchObject({ hasError: false })
+    await expect(queued).rejects.toThrow('disposed')
+    await disposal
+    expect(log.filter((entry) => entry === 'open')).toHaveLength(1)
+  })
 })
